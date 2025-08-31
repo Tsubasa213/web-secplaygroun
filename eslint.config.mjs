@@ -10,15 +10,21 @@ const compat = new FlatCompat({
 });
 
 const eslintConfig = [
-  ...compat.extends("next/core-web-vitals", "next/typescript"),
+  ...compat.extends(
+    "next/core-web-vitals",
+    "next/typescript",
+    // "plugin:import/recommended",
+    // "plugin:tailwindcss/recommended",
+  ),
   {
-    ignores: [
-      "node_modules/**",
-      ".next/**",
-      "out/**",
-      "build/**",
-      "next-env.d.ts",
-    ],
+    settings: {
+      tailwindcss: {
+        callees: ["cn", "twMerge", "tv"],
+      },
+    },
+    rules: {
+      "@typescript-eslint/no-unused-vars": "off",
+    },
   },
 ];
 
